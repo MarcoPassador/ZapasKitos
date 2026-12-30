@@ -1,0 +1,17 @@
+{
+  "name": "zapas-kitos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tienda de zapatillas, proyecto final de JavaScript en Coderhouse",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy --pathprefix=/ZapasKitos/"
+  },
+  "author": "Marco Passador",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "jquery": "^3.8.0"
+  }
+}

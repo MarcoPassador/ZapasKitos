@@ -1,0 +1,9 @@
+---
+permalink: /js/catalogo.js
+eleventyExcludeFromCollections: true
+---
+export default [
+{%- for z in zapatillas %}
+  { id: {{ z.id | dump | safe }}, nombre: {{ z.nombre | dump | safe }}, precio: {{ z.precio }}, imagen: {{ ("/img/" + z.imagen) | url | dump | safe }} },
+{%- endfor %}
+];

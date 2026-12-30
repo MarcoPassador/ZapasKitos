@@ -1,0 +1,13 @@
+---
+layout: tienda.njk
+pagination:
+  data: categorias
+  size: 1
+  alias: categoria
+permalink: /{{ categoria.slug }}.html
+eleventyComputed:
+  titulo: "{{ categoria.nombre }}"
+  descripcion: "Zapatillas de {{ categoria.nombre }} en Zapas Kitos."
+---
+{% from "zapatillas.njk" import zapatillas as catalogo %}
+{{ catalogo(zapatillas | deCategoria(categoria.slug)) }}

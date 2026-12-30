@@ -1,0 +1,5 @@
+[
+  { "slug": "hombre", "nombre": "Hombre" },
+  { "slug": "mujer", "nombre": "Mujer" },
+  { "slug": "ninos", "nombre": "Niños y Niñas" }
+]

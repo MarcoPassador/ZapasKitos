@@ -1,0 +1,30 @@
+# Spec: actualización de Zapas Kitos
+
+## Objetivo
+Mejorar la calidad de código y el diseño manteniendo las tecnologías: HTML, CSS, JavaScript y jQuery. Se suma Eleventy solo como herramienta de desarrollo.
+
+## Etapa 1: base y arreglos
+- El sitio se genera desde plantillas; las zapatillas y categorías viven en `src/_data`. Las direcciones actuales se mantienen.
+- Catálogo: cada foto corresponde a su nombre y marca. Se ve aunque JavaScript no cargue.
+- Carrito: se conserva al cambiar de página y al volver; agrupa por cantidad; el total y el contador siempre coinciden con lo que muestra.
+- Registro: guarda la cuenta solo si las contraseñas coinciden y el usuario no existe. Al terminar, deja la sesión iniciada y va a Inicio.
+- Login: exige usuario y contraseña correctos. Si fallan, lo dice sin aclarar cuál. Si entra, va a Inicio.
+- Sesión: se puede cerrar desde cualquier página de la tienda.
+- La contraseña nunca se guarda legible ni viaja en la dirección. Las pantallas aclaran que es una demo.
+
+El diseño general no cambia en esta etapa.
+
+## Etapa 2: código
+CSS con variables y pensado primero para celular; limpieza de estilos y archivos sin uso.
+
+## Etapa 3: diseño
+Identidad propia, portada sin publicidad ajena, filtros por marca y precio, y página por zapatilla con talles.
+
+## Etapa 4: carrito y compra
+Panel lateral con cantidades y compra simulada, sin pedir datos de pago.
+
+## Etapa 5: peso, SEO y accesibilidad
+Fotos parejas en WebP, uso con teclado y datos para compartir.
+
+## Etapa 6: versiones, README y publicación
+Switch entre la 1.0 y la 2.0, y documentación del proceso.

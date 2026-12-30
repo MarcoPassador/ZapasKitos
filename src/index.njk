@@ -1,0 +1,11 @@
+---
+layout: tienda.njk
+permalink: /index.html
+titulo: Inicio
+descripcion: Zapatillas para hombre, mujer, niños y niñas en Zapas Kitos.
+---
+{% from "zapatillas.njk" import zapatillas as catalogo %}
+<div class="main_gal">
+    <img src="/img/gal2.jpg" alt="Regalá movimiento" class="galImg">
+</div>
+{{ catalogo(zapatillas) }}

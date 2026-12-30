@@ -1,0 +1,17 @@
+{% macro zapatillas(lista) %}
+<div class="main_zap">
+    {% for zapatilla in lista %}
+    <button type="button" class="linkZap" data-id="{{ zapatilla.id }}">
+        <span class="hoverZap">Añadir al carrito</span>
+        <span class="hovercart">
+            <span class="divZap">
+                <img src="/img/{{ zapatilla.imagen }}" alt="">
+                <strong class="zanombre">{{ zapatilla.nombre }}</strong>
+                <i>{{ zapatilla.marca }}</i>
+                <span class="zaprecio">${{ zapatilla.precio }}</span>
+            </span>
+        </span>
+    </button>
+    {% endfor %}
+</div>
+{% endmacro %}

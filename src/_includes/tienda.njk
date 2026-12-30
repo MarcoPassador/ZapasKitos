@@ -1,0 +1,50 @@
+---
+layout: base.njk
+script: tienda.js
+---
+<header class="ini_header">
+    <div class="banner">
+        <img class="banner_logo" src="/img/logo.png" alt="Zapas Kitos">
+        <div id="titu">
+            <h1>Lo mejor para tus pies</h1>
+        </div>
+        <div class="divIcon">
+            <a href="/login.html" aria-label="Iniciar sesión"><i class="fas fa-sign-in-alt fa-3x icos"></i></a>
+            <button type="button" id="carrito" class="div_carr_ico" aria-label="Carrito" aria-expanded="false" aria-controls="carrito_div"><span class="car_num"></span><i class="fas fa-shopping-cart fa-3x icos"></i></button>
+            <div id="carrito_div" hidden>
+                <h3 class="car_titu">Tu carrito de compras:</h3>
+                <div id="car_products"></div>
+                <span id="precioTot"></span>
+            </div>
+        </div>
+    </div>
+    <div id="divLogued" hidden>
+        <h2 id="logued"></h2>
+        <button type="button" id="salir">Salir</button>
+    </div>
+    <nav class="header_nav">
+        <div class="div_nav">
+            <ul>
+                <li class="nav_li"><a href="/index.html"{% if page.url == "/index.html" %} aria-current="page"{% endif %}>Inicio</a></li>
+                {% for categoria in categorias %}
+                {% set url = "/" + categoria.slug + ".html" %}
+                <li class="nav_li"><a href="{{ url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ categoria.nombre }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </nav>
+</header>
+<main>
+    {{ content | safe }}
+</main>
+<footer>
+    <div class="foot_cont">
+        <p>Copyright ©</p>
+    </div>
+    <div id="foot_scroll">
+        <a href="#titu" id="foot_scroll_a">Volver al inicio</a>
+    </div>
+    <div class="foot_mid">
+        <a href="#">Contactanos</a>
+    </div>
+</footer>

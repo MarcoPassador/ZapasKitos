@@ -152,7 +152,7 @@ a{
 }
 
 .zaprecio{
-    margin-left: 71%
+    float: right;
 }
 
 .zanombre{
@@ -552,3 +552,44 @@ input.btnLogin:hover {
 
 }
 
+
+[hidden]{
+    display: none !important;
+}
+
+button.linkZap, #carrito, #salir{
+    border: 0;
+    background: none;
+    color: white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hovercart, .divZap, .divZap img + strong{
+    display: block;
+}
+
+.div_nav a[aria-current]{
+    text-decoration: underline;
+}
+
+#salir{
+    margin-left: 20px;
+    font-size: 20px;
+    text-decoration: underline;
+}
+
+.errorForm{
+    color: #b00020;
+    font-size: 18px;
+}
+
+.errorForm:not(:empty){
+    margin-bottom: 15px;
+}
+
+.avisoDemo{
+    margin-top: 10px;
+    color: #555555;
+}
