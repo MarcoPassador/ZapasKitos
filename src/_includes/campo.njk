@@ -1,6 +1,6 @@
-{% macro campo(id, etiqueta, ayuda, autocompletar, tipo) %}
+{% macro campo(id, etiqueta, autocompletar, tipo) %}
 <div class="campo">
     <label for="{{ id }}">{{ etiqueta }}</label>
-    <input type="{{ tipo or 'text' }}" id="{{ id }}" placeholder="{{ ayuda }}" autocomplete="{{ autocompletar }}" required>
+    <input type="{{ tipo or 'text' }}" id="{{ id }}" autocomplete="{{ autocompletar }}" required>
 </div>
 {% endmacro %}

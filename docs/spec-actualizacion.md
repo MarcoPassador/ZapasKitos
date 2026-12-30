@@ -23,6 +23,15 @@ CSS con variables y pensado primero para celular; limpieza de estilos y archivos
 ## Etapa 3: diseño
 Identidad propia, portada sin publicidad ajena, filtros por marca y precio, y página por zapatilla con talles.
 
+- **Identidad:** la caja de zapatillas. Cada producto es una caja con tapa y etiqueta. Azul noche del sitio original, rojo tomate para tapas y botones, Bebas Neue en títulos y Barlow en textos.
+- **Portada:** una zapatilla del catálogo, el lema original y accesos a las tres categorías.
+- **Fotos:** todas con el mismo encuadre y proporción.
+- **Tarjeta:** toda la caja lleva a la página de la zapatilla. No depende de pasar el mouse.
+- **Filtros:** varias marcas a la vez, rango de precio y orden. Quedan en la dirección, así se pueden compartir y no se pierden al volver. Si no hay resultados, lo dice y ofrece limpiar los filtros. Sin JavaScript se ve el catálogo completo.
+- **Página de zapatilla:** foto, datos, talles y otras de la misma categoría. Los talles agotados se ven pero no se eligen. Sin talle elegido no se agrega y se avisa.
+- **Carrito:** cada talle es un renglón distinto.
+- Precios y stock son de ejemplo.
+
 ## Etapa 4: carrito y compra
 Panel lateral con cantidades y compra simulada, sin pedir datos de pago.
 

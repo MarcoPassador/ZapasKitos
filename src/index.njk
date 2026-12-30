@@ -3,7 +3,38 @@ layout: tienda.njk
 permalink: /index.html
 titulo: Inicio
 descripcion: Zapatillas para hombre, mujer, niños y niñas en Zapas Kitos.
+destacada: nike-air-zoom-vomero
 ---
-{% from "zapatillas.njk" import zapatillas as catalogo %}
-<img src="/img/portada.jpg" alt="Regalá movimiento" class="portada">
-{{ catalogo(zapatillas) }}
+{% from "catalogo.njk" import catalogo %}
+{% set portada = zapatillas | porId(destacada) %}
+<section class="portada">
+    <div class="portada_contenido">
+        <div class="portada_texto">
+            <h1>Lo mejor para tus pies</h1>
+            <p>Zapatillas para hombre, mujer, niños y niñas.</p>
+            <a href="#zapatillas" class="boton boton-claro">Ver zapatillas</a>
+        </div>
+        <a href="/zapatillas/{{ portada.id }}.html" class="portada_zapatilla">
+            <img src="/img/portada.webp" alt="" width="1000" height="674">
+            <span class="portada_etiqueta">
+                <span>{{ portada.marca }}</span>
+                <strong>{{ portada.nombre }}</strong>
+                <span class="portada_precio">{{ portada.precio | precio }}</span>
+            </span>
+        </a>
+    </div>
+</section>
+<div class="contenedor">
+    <ul class="categorias">
+        {% for c in categorias %}
+        <li><a href="/{{ c.slug }}.html" class="categoria">
+            <img src="/img/zapatillas/{{ c.foto }}.webp" alt="" width="1000" height="750">
+            <span>{{ c.nombre }}</span>
+        </a></li>
+        {% endfor %}
+    </ul>
+    <section id="zapatillas" class="seccion">
+        <h2 class="titulo">Todas las zapatillas</h2>
+        {{ catalogo(zapatillas, categorias) }}
+    </section>
+</div>

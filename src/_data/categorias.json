@@ -1,5 +1,5 @@
 [
-  { "slug": "hombre", "nombre": "Hombre" },
-  { "slug": "mujer", "nombre": "Mujer" },
-  { "slug": "ninos", "nombre": "Niños y Niñas" }
+  { "slug": "hombre", "nombre": "Hombre", "foto": "adidas-grand-court-base", "talles": [39, 40, 41, 42, 43, 44] },
+  { "slug": "mujer", "nombre": "Mujer", "foto": "asics-gel-hypersonic-2", "talles": [35, 36, 37, 38, 39, 40] },
+  { "slug": "ninos", "nombre": "Niños y Niñas", "foto": "puma-graviton", "talles": [28, 29, 30, 31, 32, 33] }
 ]

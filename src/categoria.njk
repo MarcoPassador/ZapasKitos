@@ -9,5 +9,8 @@ eleventyComputed:
   titulo: "{{ categoria.nombre }}"
   descripcion: "Zapatillas de {{ categoria.nombre }} en Zapas Kitos."
 ---
-{% from "zapatillas.njk" import zapatillas as catalogo %}
-{{ catalogo(zapatillas | deCategoria(categoria.slug)) }}
+{% from "catalogo.njk" import catalogo %}
+<section class="contenedor seccion">
+    <h1 class="titulo">{{ categoria.nombre }}</h1>
+    {{ catalogo(zapatillas | deCategoria(categoria.slug), categorias) }}
+</section>

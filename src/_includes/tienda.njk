@@ -2,39 +2,40 @@
 layout: base.njk
 script: tienda.js
 ---
-<header>
+<header class="header">
     <div class="header_barra">
-        <img class="header_logo" src="/img/logo.png" alt="Zapas Kitos">
-        <h1 class="header_titulo">Lo mejor para tus pies</h1>
-        <div class="header_iconos">
-            <a href="/login.html" aria-label="Iniciar sesión"><i class="fas fa-sign-in-alt fa-3x"></i></a>
-            <button type="button" class="carrito_boton" aria-label="Carrito" aria-expanded="false" aria-controls="carrito"><span class="carrito_cantidad"></span><i class="fas fa-shopping-cart fa-3x"></i></button>
-            <div id="carrito" class="carrito" hidden>
-                <h3 class="carrito_titulo">Tu carrito de compras:</h3>
-                <div class="carrito_lista"></div>
-                <span class="carrito_total"></span>
+        <a href="/index.html" class="header_logo"><img src="/img/logo.png" alt="Zapas Kitos, inicio" width="302" height="205"></a>
+        <nav class="menu" aria-label="Principal">
+            <ul>
+                <li><a href="/index.html"{% if page.url == "/" %} aria-current="page"{% endif %}>Inicio</a></li>
+                {% for c in categorias %}
+                {% set url = "/" + c.slug + ".html" %}
+                <li><a href="{{ url }}"{% if page.url == url %} aria-current="page"{% elif zapatilla.categoria == c.slug %} aria-current="true"{% endif %}>{{ c.nombre }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <div class="header_acciones">
+            <a href="/login.html" class="header_boton sesion_entrar" aria-label="Iniciar sesión"><i class="fas fa-user" aria-hidden="true"></i></a>
+            <div class="sesion" hidden>
+                <span class="sesion_saludo"></span>
+                <button type="button" class="sesion_salir">Salir</button>
             </div>
+            <button type="button" class="header_boton carrito_boton" aria-label="Carrito" aria-expanded="false" aria-controls="carrito"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="carrito_cantidad"></span></button>
+        </div>
+        <div id="carrito" class="carrito" hidden>
+            <h2 class="carrito_titulo">Tu carrito</h2>
+            <div class="carrito_lista"></div>
+            <p class="carrito_total"></p>
         </div>
     </div>
-    <div class="sesion" hidden>
-        <h2 class="sesion_saludo"></h2>
-        <button type="button" class="sesion_salir">Salir</button>
-    </div>
-    <nav>
-        <ul class="menu">
-            <li><a href="/index.html"{% if page.url == "/index.html" %} aria-current="page"{% endif %}>Inicio</a></li>
-            {% for categoria in categorias %}
-            {% set url = "/" + categoria.slug + ".html" %}
-            <li><a href="{{ url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ categoria.nombre }}</a></li>
-            {% endfor %}
-        </ul>
-    </nav>
 </header>
 <main>
     {{ content | safe }}
 </main>
 <footer class="footer">
-    <p>Copyright ©</p>
-    <a href="#" class="footer_subir">Volver al inicio</a>
-    <a href="#">Contactanos</a>
+    <div class="footer_barra">
+        <img src="/img/logo.png" alt="Zapas Kitos" width="302" height="205" class="footer_logo">
+        <p>Tienda de demostración: los precios y el stock son de ejemplo.<br>Proyecto de <a href="https://github.com/MarcoPassador">Marco Passador</a>.</p>
+        <a href="#" class="footer_subir">Volver al inicio</a>
+    </div>
 </footer>

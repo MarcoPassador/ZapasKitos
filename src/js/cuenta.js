@@ -6,7 +6,7 @@ function alEnviar(formulario, accion) {
   $(formulario).on("submit", async function (e) {
     e.preventDefault();
     const $error = $(this).find(".formulario_error").text("");
-    const $boton = $(this).find(".formulario_boton").prop("disabled", true);
+    const $boton = $(this).find(".boton").prop("disabled", true);
 
     const mensaje = await accion();
     if (!mensaje) {

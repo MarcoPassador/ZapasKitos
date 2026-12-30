@@ -3,23 +3,34 @@ import { guardar, leer } from "./almacen.js";
 
 const CLAVE = "zapaskitos:carrito";
 
-// Guarda solo id y cantidad: el nombre y el precio salen siempre del catálogo
-export function obtenerCarrito() {
-  const guardado = leer(CLAVE, {});
+const esValido = ({ id, talle, cantidad }) =>
+  Number.isInteger(cantidad) &&
+  cantidad > 0 &&
+  catalogo.some((z) => z.id === id && z.talles.includes(talle));
 
-  return catalogo
-    .filter(({ id }) => Number.isInteger(guardado[id]) && guardado[id] > 0)
-    .map((zapatilla) => ({ ...zapatilla, cantidad: guardado[zapatilla.id] }));
+function leerRenglones() {
+  const guardado = leer(CLAVE, []);
+  return Array.isArray(guardado) ? guardado.filter((r) => r && esValido(r)) : [];
 }
 
-export function agregar(id) {
-  const guardado = leer(CLAVE, {});
-  guardar(CLAVE, { ...guardado, [id]: (guardado[id] || 0) + 1 });
+const esElMismo = (id, talle) => (r) => r.id === id && r.talle === talle;
+
+// Guarda solo id, talle y cantidad: el nombre y el precio salen siempre del catálogo
+export const obtenerCarrito = () =>
+  leerRenglones().map((r) => ({ ...catalogo.find((z) => z.id === r.id), ...r }));
+
+export function agregar(id, talle) {
+  const renglones = leerRenglones();
+  const existente = renglones.find(esElMismo(id, talle));
+
+  if (existente) existente.cantidad++;
+  else renglones.push({ id, talle, cantidad: 1 });
+  guardar(CLAVE, renglones);
 }
 
-export function quitar(id) {
-  const { [id]: _, ...resto } = leer(CLAVE, {});
-  guardar(CLAVE, resto);
+export function quitar(id, talle) {
+  const esEse = esElMismo(id, talle);
+  guardar(CLAVE, leerRenglones().filter((r) => !esEse(r)));
 }
 
 export const contar = (carrito) => carrito.reduce((suma, z) => suma + z.cantidad, 0);

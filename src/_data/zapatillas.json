@@ -4,167 +4,188 @@
     "nombre": "Supernova M",
     "marca": "Adidas",
     "precio": 2500,
-    "imagen": "zapa1.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Negro",
+    "agotados": [44]
   },
   {
     "id": "asics-gel-nimbus-23",
     "nombre": "Gel-Nimbus 23",
     "marca": "Asics",
     "precio": 2000,
-    "imagen": "zapa2.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Lima y negro",
+    "agotados": []
   },
   {
     "id": "puma-r78-adp",
     "nombre": "R78 ADP",
     "marca": "Puma",
     "precio": 3500,
-    "imagen": "zapa3.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Azul y blanco",
+    "agotados": [39, 40]
   },
   {
     "id": "converse-chuck-taylor",
     "nombre": "Chuck Taylor",
     "marca": "Converse",
     "precio": 4000,
-    "imagen": "zapa4.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Negro y blanco",
+    "agotados": []
   },
   {
     "id": "vans-old-skool",
     "nombre": "Old Skool",
     "marca": "Vans",
     "precio": 3000,
-    "imagen": "zapa5.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Negro y blanco",
+    "agotados": [42]
   },
   {
     "id": "adidas-run-80s",
     "nombre": "Run 80s",
     "marca": "Adidas",
     "precio": 2500,
-    "imagen": "zapa6.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Beige y naranja",
+    "agotados": []
   },
   {
     "id": "adidas-grand-court-base",
     "nombre": "Grand Court Base",
     "marca": "Adidas",
     "precio": 5000,
-    "imagen": "zapa7.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Blanco y rojo",
+    "agotados": []
   },
   {
     "id": "nike-air-zoom-vomero",
     "nombre": "Air Zoom Vomero",
     "marca": "Nike",
     "precio": 4500,
-    "imagen": "zapa8.jpg",
-    "categoria": "hombre"
+    "categoria": "hombre",
+    "color": "Gris, negro y azul",
+    "agotados": [41]
   },
   {
     "id": "adidas-supernova-plus",
     "nombre": "Supernova +",
     "marca": "Adidas",
     "precio": 4300,
-    "imagen": "zapa9.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Gris y rosa",
+    "agotados": [35]
   },
   {
     "id": "nike-owaysis",
     "nombre": "Owaysis",
     "marca": "Nike",
     "precio": 3500,
-    "imagen": "zapa10.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Negro y blanco",
+    "agotados": []
   },
   {
     "id": "nike-zoom-winflo-8",
     "nombre": "Zoom Winflo 8",
     "marca": "Nike",
     "precio": 6300,
-    "imagen": "zapa11.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Blanco y negro",
+    "agotados": [40]
   },
   {
     "id": "asics-gel-padel",
     "nombre": "Gel Padel",
     "marca": "Asics",
     "precio": 2350,
-    "imagen": "zapa12.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Negro y rosa",
+    "agotados": [36, 37]
   },
   {
     "id": "asics-gel-hypersonic-2",
     "nombre": "Gel-Hypersonic 2",
     "marca": "Asics",
     "precio": 3500,
-    "imagen": "zapa13.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Celeste y azul",
+    "agotados": []
   },
   {
     "id": "puma-wired-run",
     "nombre": "Wired Run",
     "marca": "Puma",
     "precio": 3800,
-    "imagen": "zapa14.jpg",
-    "categoria": "mujer"
+    "categoria": "mujer",
+    "color": "Blanco",
+    "agotados": []
   },
   {
     "id": "nike-air-max-excee",
     "nombre": "Air Max Excee",
     "marca": "Nike",
     "precio": 1500,
-    "imagen": "zapa15.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Azul y blanco",
+    "agotados": [28]
   },
   {
     "id": "nike-court-borough-low",
     "nombre": "Court Borough Low",
     "marca": "Nike",
     "precio": 2000,
-    "imagen": "zapa16.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Azul y celeste",
+    "agotados": []
   },
   {
     "id": "nike-star-runner",
     "nombre": "Star Runner",
     "marca": "Nike",
     "precio": 1900,
-    "imagen": "zapa17.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Gris y azul",
+    "agotados": [33]
   },
   {
     "id": "adidas-eq21-run",
     "nombre": "EQ21 Run",
     "marca": "Adidas",
     "precio": 2500,
-    "imagen": "zapa18.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Negro y rosa",
+    "agotados": []
   },
   {
     "id": "adidas-runfalcon",
     "nombre": "Runfalcon",
     "marca": "Adidas",
     "precio": 2100,
-    "imagen": "zapa19.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Blanco y gris",
+    "agotados": [30, 31]
   },
   {
     "id": "adidas-breaknet",
     "nombre": "Breaknet",
     "marca": "Adidas",
     "precio": 1700,
-    "imagen": "zapa20.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Blanco y azul",
+    "agotados": []
   },
   {
     "id": "puma-graviton",
     "nombre": "Graviton",
     "marca": "Puma",
     "precio": 3800,
-    "imagen": "zapa21.jpg",
-    "categoria": "ninos"
+    "categoria": "ninos",
+    "color": "Azul, blanco y rojo",
+    "agotados": []
   }
 ]

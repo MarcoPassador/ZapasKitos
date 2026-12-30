@@ -2,20 +2,20 @@
 layout: cuenta.njk
 permalink: /registro.html
 titulo: Registro
-encabezado: Registrate
+encabezado: Crear cuenta
 descripcion: Creá tu cuenta en Zapas Kitos.
 ---
 {% from "campo.njk" import campo %}
 <form class="formulario" id="formRegistro">
-    {{ campo("nombre", "Nombre", "Ingresar tu nombre", "given-name") }}
-    {{ campo("apellido", "Apellido", "Ingresar apellido", "family-name") }}
-    {{ campo("usuario", "Nombre de usuario", "Ingresar nombre", "username") }}
-    {{ campo("contra", "Contraseña", "Ingresar contraseña", "new-password", "password") }}
-    {{ campo("confirmacion", "Confirmar contraseña", "Ingresar contraseña nuevamente", "new-password", "password") }}
+    {{ campo("nombre", "Nombre", "given-name") }}
+    {{ campo("apellido", "Apellido", "family-name") }}
+    {{ campo("usuario", "Nombre de usuario", "username") }}
+    {{ campo("contra", "Contraseña", "new-password", "password") }}
+    {{ campo("confirmacion", "Confirmar contraseña", "new-password", "password") }}
     <p class="formulario_error" role="alert"></p>
-    <button type="submit" class="formulario_boton">Registrarse</button>
+    <button type="submit" class="boton">Registrarse</button>
     <div class="cuenta_pie">
-        <p>¿Ya te registraste? Logueate <a href="/login.html">acá</a></p>
+        <p>¿Ya te registraste? Entrá <a href="/login.html">acá</a></p>
         <p class="cuenta_aviso">Es una demo: la cuenta queda solo en este navegador.</p>
     </div>
 </form>

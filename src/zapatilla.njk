@@ -1,0 +1,50 @@
+---
+layout: tienda.njk
+pagination:
+  data: zapatillas
+  size: 1
+  alias: zapatilla
+permalink: /zapatillas/{{ zapatilla.id }}.html
+eleventyComputed:
+  titulo: "{{ zapatilla.marca }} {{ zapatilla.nombre }}"
+  descripcion: "{{ zapatilla.marca }} {{ zapatilla.nombre }} a {{ zapatilla.precio | precio }} en Zapas Kitos."
+---
+{% from "catalogo.njk" import caja %}
+{% set categoria = categorias | porSlug(zapatilla.categoria) %}
+<div class="contenedor seccion">
+    <nav class="migas" aria-label="Ubicación">
+        <a href="/index.html">Inicio</a> <span aria-hidden="true">/</span>
+        <a href="/{{ categoria.slug }}.html">{{ categoria.nombre }}</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ zapatilla.nombre }}</span>
+    </nav>
+    <article class="ficha">
+        <img src="/img/zapatillas/{{ zapatilla.id }}.webp" alt="Zapatilla {{ zapatilla.marca }} {{ zapatilla.nombre }}, {{ zapatilla.color | lower }}" width="1000" height="750" class="ficha_foto">
+        <div class="ficha_etiqueta">
+            <p class="ficha_marca">{{ zapatilla.marca }}</p>
+            <h1 class="ficha_nombre">{{ zapatilla.nombre }}</h1>
+            <p class="ficha_precio">{{ zapatilla.precio | precio }}</p>
+            <dl class="ficha_datos">
+                <div><dt>Color</dt><dd>{{ zapatilla.color }}</dd></div>
+                <div><dt>Categoría</dt><dd>{{ categoria.nombre }}</dd></div>
+            </dl>
+            <form class="ficha_compra" data-id="{{ zapatilla.id }}" novalidate>
+                <fieldset class="talles">
+                    <legend>Elegí tu talle</legend>
+                    {% for talle in categoria.talles %}
+                    <label class="opcion"><input type="radio" name="talle" value="{{ talle }}"{% if talle in zapatilla.agotados %} disabled{% endif %}><span>{{ talle }}{% if talle in zapatilla.agotados %}<span class="oculto"> agotado</span>{% endif %}</span></label>
+                    {% endfor %}
+                </fieldset>
+                <button type="submit" class="boton">Agregar al carrito</button>
+                <p class="ficha_aviso" role="status"></p>
+            </form>
+        </div>
+    </article>
+    <section class="seccion">
+        <h2 class="titulo">Más de {{ categoria.nombre }}</h2>
+        <ul class="catalogo">
+            {% for otra in zapatillas | relacionadas(zapatilla) %}
+            <li>{{ caja(otra, categorias) }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>

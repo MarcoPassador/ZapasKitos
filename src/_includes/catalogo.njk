@@ -1,0 +1,50 @@
+{% macro caja(zapatilla, categorias) %}
+{% set talles = (categorias | porSlug(zapatilla.categoria)).talles %}
+<a href="/zapatillas/{{ zapatilla.id }}.html" class="caja">
+    <img src="/img/zapatillas/{{ zapatilla.id }}.webp" alt="" width="1000" height="750" class="caja_foto">
+    <span class="caja_etiqueta">
+        <span class="caja_marca">{{ zapatilla.marca }}</span>
+        <strong class="caja_nombre">{{ zapatilla.nombre }}</strong>
+        <span class="caja_pie">
+            <span class="caja_talles">Talles {{ talles | first }} al {{ talles | last }}</span>
+            <span class="caja_precio">{{ zapatilla.precio | precio }}</span>
+        </span>
+    </span>
+</a>
+{% endmacro %}
+
+{% macro catalogo(zapatillas, categorias) %}
+<form class="filtros" hidden>
+    <fieldset class="filtros_marcas">
+        <legend>Marca</legend>
+        {% for marca in zapatillas | marcas %}
+        <label class="opcion"><input type="checkbox" name="marca" value="{{ marca }}"><span>{{ marca }}</span></label>
+        {% endfor %}
+    </fieldset>
+    <label class="filtros_campo">Precio
+        <select name="precio">
+            <option value="">Todos</option>
+            <option value="0-2500">Hasta $2.500</option>
+            <option value="2501-4000">De $2.501 a $4.000</option>
+            <option value="4001-">Más de $4.000</option>
+        </select>
+    </label>
+    <label class="filtros_campo">Ordenar
+        <select name="orden">
+            <option value="">Destacadas</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+        </select>
+    </label>
+</form>
+<p class="catalogo_cantidad" role="status">{{ zapatillas.length }} zapatillas</p>
+<ul class="catalogo">
+    {% for zapatilla in zapatillas %}
+    <li data-marca="{{ zapatilla.marca }}" data-precio="{{ zapatilla.precio }}">{{ caja(zapatilla, categorias) }}</li>
+    {% endfor %}
+</ul>
+<div class="catalogo_vacio" hidden>
+    <p>No hay zapatillas con esos filtros.</p>
+    <button type="button" class="boton filtros_limpiar">Limpiar filtros</button>
+</div>
+{% endmacro %}

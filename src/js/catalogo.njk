@@ -4,6 +4,14 @@ eleventyExcludeFromCollections: true
 ---
 export default [
 {%- for z in zapatillas %}
-  { id: {{ z.id | dump | safe }}, nombre: {{ z.nombre | dump | safe }}, precio: {{ z.precio }}, imagen: {{ ("/img/" + z.imagen) | url | dump | safe }} },
+  {
+    id: {{ z.id | dump | safe }},
+    nombre: {{ z.nombre | dump | safe }},
+    marca: {{ z.marca | dump | safe }},
+    precio: {{ z.precio }},
+    foto: {{ ("/img/zapatillas/" + z.id + ".webp") | url | dump | safe }},
+    ficha: {{ ("/zapatillas/" + z.id + ".html") | url | dump | safe }},
+    talles: [{% for t in (categorias | porSlug(z.categoria)).talles %}{% if t not in z.agotados %}{{ t }}, {% endif %}{% endfor %}],
+  },
 {%- endfor %}
 ];
