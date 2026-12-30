@@ -1,0 +1,54 @@
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+.version {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 4px 4px 14px;
+    color: white;
+    font: 500 15px/1 system-ui, sans-serif;
+    background: #14213a;
+    border: 1px solid #767676;
+    border-radius: 6px;
+    view-transition-name: version;
+}
+
+.version a,
+.version span {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 36px;
+    margin: 0;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.version span {
+    color: #14213a;
+    background: white;
+}
+
+.version a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.version a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+
+.version-espacio {
+    height: 64px;
+}

@@ -94,6 +94,28 @@ button {
     clip-path: inset(50%);
 }
 
+.saltar {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+    padding: 10px 16px;
+    font-weight: 700;
+    background-color: var(--papel);
+}
+
+.saltar:not(:focus) {
+    clip-path: inset(50%);
+}
+
+#contenido:focus {
+    outline: 0;
+}
+
+.icono {
+    height: 1.25rem;
+}
+
 .contenedor,
 .header_barra,
 .footer_barra,
@@ -999,7 +1021,7 @@ a.renglon_nombre:hover {
     display: grid;
     gap: 16px;
     justify-items: center;
-    padding-block: 32px;
+    padding-block: 32px 84px;
     text-align: center;
 }
 
@@ -1028,7 +1050,7 @@ a.renglon_nombre:hover {
 .cuenta {
     display: grid;
     place-items: start center;
-    padding: 56px var(--margen);
+    padding: 56px var(--margen) 84px;
 }
 
 .cuenta_volver {

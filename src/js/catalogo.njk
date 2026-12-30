@@ -9,7 +9,7 @@ export default [
     nombre: {{ z.nombre | dump | safe }},
     marca: {{ z.marca | dump | safe }},
     precio: {{ z.precio }},
-    foto: {{ ("/img/zapatillas/" + z.id + ".webp") | url | dump | safe }},
+    foto: {{ ("/img/zapatillas/" + z.id + "-600.webp") | url | dump | safe }},
     ficha: {{ ("/zapatillas/" + z.id + ".html") | url | dump | safe }},
     talles: [{% for t in (categorias | porSlug(z.categoria)).talles %}{% if t not in z.agotados %}{{ t }}, {% endif %}{% endfor %}],
   },

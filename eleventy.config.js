@@ -1,4 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { publicarV1, switchDeVersion } from "./version.js";
+
+const ICONOS = "node_modules/@fortawesome/fontawesome-free/svgs/solid";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
@@ -7,8 +12,22 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js/*.js");
   eleventyConfig.addPassthroughCopy({
-    "node_modules/jquery/dist/jquery.min.js": "js/jquery.min.js",
+    "node_modules/jquery/dist/jquery.slim.min.js": "js/jquery.min.js",
   });
+
+  eleventyConfig.addPassthroughCopy("src/version");
+  eleventyConfig.addPassthroughCopy({ "v1/main.css": "v1/main.css", "v1/img": "v1/img" });
+
+  eleventyConfig.addShortcode("switchDeVersion", switchDeVersion);
+  eleventyConfig.on("eleventy.after", ({ directories }) =>
+    publicarV1("v1", path.join(directories.output, "v1"))
+  );
+
+  eleventyConfig.addShortcode("icono", (nombre) =>
+    fs
+      .readFileSync(path.join(ICONOS, `${nombre}.svg`), "utf8")
+      .replace("<svg", '<svg class="icono" aria-hidden="true"')
+  );
 
   const formatoPrecio = new Intl.NumberFormat("es-AR", { useGrouping: "always" });
   eleventyConfig.addFilter("precio", (valor) => `$${formatoPrecio.format(valor)}`);

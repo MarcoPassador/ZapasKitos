@@ -23,7 +23,7 @@ CSS con variables y pensado primero para celular; limpieza de estilos y archivos
 ## Etapa 3: diseño
 Identidad propia, portada sin publicidad ajena, filtros por marca y precio, y página por zapatilla con talles.
 
-- **Identidad:** la caja de zapatillas. Cada producto es una caja con tapa y etiqueta. Azul noche del sitio original, rojo tomate para tapas y botones, Bebas Neue en títulos y Barlow en textos.
+- **Identidad:** la caja de zapatillas. Cada producto es una caja con tapa y etiqueta. Azul noche, tomado del azul original, rojo tomate para tapas y botones, Bebas Neue en títulos y Barlow en textos.
 - **Portada:** una zapatilla del catálogo, el lema original y accesos a las tres categorías.
 - **Fotos:** todas con el mismo encuadre y proporción.
 - **Tarjeta:** toda la caja lleva a la página de la zapatilla. No depende de pasar el mouse.
@@ -45,5 +45,14 @@ Panel lateral con cantidades y compra simulada, sin pedir datos de pago.
 ## Etapa 5: peso, SEO y accesibilidad
 Fotos parejas en WebP, uso con teclado y datos para compartir.
 
+- Cada foto se publica en dos tamaños y el navegador elige. Las que están más abajo se cargan al llegar.
+- Font Awesome y jQuery salen del propio sitio; de jQuery, solo la parte que se usa.
+- Todas las páginas tienen descripción, dirección canónica e imagen para compartir. Login, registro, compra y la 1.0 quedan fuera de los buscadores.
+- "Saltar al contenido" es lo primero que se alcanza con el teclado.
+- Página 404 propia.
+
 ## Etapa 6: versiones, README y publicación
 Switch entre la 1.0 y la 2.0, y documentación del proceso.
+
+- El switch está en todas las páginas y lleva a la misma en la otra versión. Una zapatilla lleva a su categoría en la 1.0; la compra, a Inicio.
+- La 1.0 se publica en `/v1/` tal como se entregó en 2022, con sus fallas. Único cambio: la contraseña, que el original guarda sin cifrar, dura solo mientras la pestaña está abierta.

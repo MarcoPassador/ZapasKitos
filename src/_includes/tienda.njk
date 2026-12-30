@@ -15,12 +15,12 @@ script: tienda.js
             </ul>
         </nav>
         <div class="header_acciones">
-            <a href="/login.html" class="header_boton sesion_entrar" aria-label="Iniciar sesión"><i class="fas fa-user" aria-hidden="true"></i></a>
+            <a href="/login.html" class="header_boton sesion_entrar" aria-label="Iniciar sesión">{% icono "user" %}</a>
             <div class="sesion" hidden>
                 <span class="sesion_saludo"></span>
                 <button type="button" class="sesion_salir">Salir</button>
             </div>
-            <button type="button" class="header_boton carrito_boton" aria-haspopup="dialog"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="oculto">Carrito</span> <span class="carrito_cantidad"></span></button>
+            <button type="button" class="header_boton carrito_boton" aria-haspopup="dialog">{% icono "cart-shopping" %}<span class="oculto">Carrito</span> <span class="carrito_cantidad"></span></button>
         </div>
     </div>
 </header>
@@ -41,7 +41,7 @@ script: tienda.js
         </div>
     </div>
 </dialog>
-<main>
+<main id="contenido" tabindex="-1">
     {{ content | safe }}
 </main>
 <footer class="footer">

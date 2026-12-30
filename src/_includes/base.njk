@@ -3,17 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titulo }} | Zapas Kitos</title>
+    <title>{{ titulo }}{% if titulo != "Zapas Kitos" %} | Zapas Kitos{% endif %}</title>
     <meta name="description" content="{{ descripcion }}">
-    <link rel="icon" href="/img/logo.png" type="image/png">
+    <meta name="theme-color" content="#14213a">
+    {% if sinIndexar %}
+    <meta name="robots" content="noindex">
+    {% else %}
+    <link rel="canonical" href="{{ sitio.url }}{{ page.url }}">
+    <meta property="og:url" content="{{ sitio.url }}{{ page.url }}">
+    {% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Zapas Kitos">
+    <meta property="og:title" content="{{ titulo }}">
+    <meta property="og:description" content="{{ descripcion }}">
+    <meta property="og:image" content="{{ sitio.url }}/img/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/version/version.css">
+    <script src="/version/transicion.js"></script>
 </head>
 <body>
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
     {{ content | safe }}
-    <script src="https://kit.fontawesome.com/740faff493.js" crossorigin="anonymous"></script>
+    {% if zapatilla %}
+    {% set enV1 = "/" + zapatilla.categoria + ".html" %}
+    {% else %}
+    {% set enV1 = v1 or page.url %}
+    {% endif %}
+    {% switchDeVersion "2.0", "/v1" + enV1 %}
     <script src="/js/jquery.min.js"></script>
     <script type="module" src="/js/{{ script }}"></script>
 </body>

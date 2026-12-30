@@ -1,7 +1,7 @@
 ---
 layout: tienda.njk
 permalink: /index.html
-titulo: Inicio
+titulo: Zapas Kitos
 descripcion: Zapatillas para hombre, mujer, niños y niñas en Zapas Kitos.
 destacada: nike-air-zoom-vomero
 ---
@@ -15,7 +15,7 @@ destacada: nike-air-zoom-vomero
             <a href="#zapatillas" class="boton boton-claro">Ver zapatillas</a>
         </div>
         <a href="/zapatillas/{{ portada.id }}.html" class="portada_zapatilla">
-            <img src="/img/portada.webp" alt="" width="1000" height="674">
+            <img src="/img/portada.webp" srcset="/img/portada-600.webp 600w, /img/portada.webp 1000w" sizes="(min-width: 1264px) 644px, (min-width: 768px) 50vw, 100vw" fetchpriority="high" alt="" width="1000" height="674">
             <span class="portada_etiqueta">
                 <span>{{ portada.marca }}</span>
                 <strong>{{ portada.nombre }}</strong>
@@ -28,13 +28,13 @@ destacada: nike-air-zoom-vomero
     <ul class="categorias">
         {% for c in categorias %}
         <li><a href="/{{ c.slug }}.html" class="categoria">
-            <img src="/img/zapatillas/{{ c.foto }}.webp" alt="" width="1000" height="750">
+            <img src="/img/zapatillas/{{ c.foto }}-600.webp" srcset="/img/zapatillas/{{ c.foto }}-600.webp 600w, /img/zapatillas/{{ c.foto }}.webp 1000w" sizes="(min-width: 768px) 300px, 50vw" loading="lazy" alt="" width="1000" height="750">
             <span>{{ c.nombre }}</span>
         </a></li>
         {% endfor %}
     </ul>
     <section id="zapatillas" class="seccion">
         <h2 class="titulo">Todas las zapatillas</h2>
-        {{ catalogo(zapatillas, categorias) }}
+        {{ catalogo(zapatillas, categorias, true) }}
     </section>
 </div>

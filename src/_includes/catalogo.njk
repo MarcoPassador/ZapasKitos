@@ -1,7 +1,7 @@
-{% macro caja(zapatilla, categorias) %}
+{% macro caja(zapatilla, categorias, diferida) %}
 {% set talles = (categorias | porSlug(zapatilla.categoria)).talles %}
 <a href="/zapatillas/{{ zapatilla.id }}.html" class="caja">
-    <img src="/img/zapatillas/{{ zapatilla.id }}.webp" alt="" width="1000" height="750" class="caja_foto">
+    <img src="/img/zapatillas/{{ zapatilla.id }}-600.webp" srcset="/img/zapatillas/{{ zapatilla.id }}-600.webp 600w, /img/zapatillas/{{ zapatilla.id }}.webp 1000w" sizes="(min-width: 992px) 290px, (min-width: 768px) 33vw, 50vw" alt="" width="1000" height="750" class="caja_foto"{% if diferida %} loading="lazy"{% endif %}>
     <span class="caja_etiqueta">
         <span class="caja_marca">{{ zapatilla.marca }}</span>
         <strong class="caja_nombre">{{ zapatilla.nombre }}</strong>
@@ -13,7 +13,7 @@
 </a>
 {% endmacro %}
 
-{% macro catalogo(zapatillas, categorias) %}
+{% macro catalogo(zapatillas, categorias, diferidas) %}
 <form class="filtros" hidden>
     <fieldset class="filtros_marcas">
         <legend>Marca</legend>
@@ -40,7 +40,7 @@
 <p class="catalogo_cantidad" role="status">{{ zapatillas.length }} zapatillas</p>
 <ul class="catalogo">
     {% for zapatilla in zapatillas %}
-    <li data-marca="{{ zapatilla.marca }}" data-precio="{{ zapatilla.precio }}">{{ caja(zapatilla, categorias) }}</li>
+    <li data-marca="{{ zapatilla.marca }}" data-precio="{{ zapatilla.precio }}">{{ caja(zapatilla, categorias, diferidas or loop.index > 4) }}</li>
     {% endfor %}
 </ul>
 <div class="catalogo_vacio" hidden>

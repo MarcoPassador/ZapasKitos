@@ -4,6 +4,7 @@ pagination:
   data: zapatillas
   size: 1
   alias: zapatilla
+  addAllPagesToCollections: true
 permalink: /zapatillas/{{ zapatilla.id }}.html
 eleventyComputed:
   titulo: "{{ zapatilla.marca }} {{ zapatilla.nombre }}"
@@ -18,7 +19,7 @@ eleventyComputed:
         <span aria-current="page">{{ zapatilla.nombre }}</span>
     </nav>
     <article class="ficha tapa">
-        <img src="/img/zapatillas/{{ zapatilla.id }}.webp" alt="Zapatilla {{ zapatilla.marca }} {{ zapatilla.nombre }}, {{ zapatilla.color | lower }}" width="1000" height="750" class="ficha_foto">
+        <img src="/img/zapatillas/{{ zapatilla.id }}-600.webp" srcset="/img/zapatillas/{{ zapatilla.id }}-600.webp 600w, /img/zapatillas/{{ zapatilla.id }}.webp 1000w" sizes="(min-width: 1264px) 636px, (min-width: 768px) 52vw, 100vw" fetchpriority="high" alt="Zapatilla {{ zapatilla.marca }} {{ zapatilla.nombre }}, {{ zapatilla.color | lower }}" width="1000" height="750" class="ficha_foto">
         <div class="ficha_etiqueta">
             <p class="ficha_marca">{{ zapatilla.marca }}</p>
             <h1 class="ficha_nombre">{{ zapatilla.nombre }}</h1>
@@ -43,7 +44,7 @@ eleventyComputed:
         <h2 class="titulo">Más de {{ categoria.nombre }}</h2>
         <ul class="catalogo">
             {% for otra in zapatillas | relacionadas(zapatilla) %}
-            <li>{{ caja(otra, categorias) }}</li>
+            <li>{{ caja(otra, categorias, true) }}</li>
             {% endfor %}
         </ul>
     </section>
