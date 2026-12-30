@@ -4,13 +4,13 @@ import { salir, usuarioActual } from "./sesion.js";
 function crearRenglon({ id, nombre, precio, imagen, cantidad }) {
   const detalle = cantidad > 1 ? `$${precio} x ${cantidad}` : `$${precio}`;
 
-  return $("<div>", { class: "car_produ" }).append(
+  return $("<div>", { class: "carrito_item" }).append(
     $("<img>", { src: imagen, alt: "" }),
-    $("<div>", { class: "produ_text" }).append(
+    $("<div>", { class: "carrito_datos" }).append(
       $("<h3>", { text: nombre }),
-      $("<span>", { class: "precioCar", text: detalle })
+      $("<span>", { text: detalle })
     ),
-    $("<button>", { type: "button", class: "borrar", text: "X", "aria-label": `Quitar ${nombre}` })
+    $("<button>", { type: "button", class: "carrito_quitar", text: "X", "aria-label": `Quitar ${nombre}` })
       .data("id", id)
   );
 }
@@ -18,44 +18,44 @@ function crearRenglon({ id, nombre, precio, imagen, cantidad }) {
 function mostrarCarrito() {
   const carrito = obtenerCarrito();
 
-  $("#car_products").empty().append(carrito.map(crearRenglon));
-  $(".car_num").text(contar(carrito) || "");
-  $("#precioTot").text(
+  $(".carrito_lista").empty().append(carrito.map(crearRenglon));
+  $(".carrito_cantidad").text(contar(carrito) || "");
+  $(".carrito_total").text(
     carrito.length ? `Precio Total: $${calcularTotal(carrito)}` : "Todavía no agregaste zapatillas"
   );
 }
 
 function mostrarSesion() {
   const usuario = usuarioActual();
-  $("#logued").text(usuario ? `Bienvenido ${usuario}` : "");
-  $("#divLogued").prop("hidden", !usuario);
+  $(".sesion_saludo").text(usuario ? `Bienvenido ${usuario}` : "");
+  $(".sesion").prop("hidden", !usuario);
 }
 
-$(".linkZap").on("click", function () {
+$(".zapatilla").on("click", function () {
   agregar($(this).data("id"));
   mostrarCarrito();
 });
 
-$("#car_products").on("click", ".borrar", function () {
+$(".carrito_lista").on("click", ".carrito_quitar", function () {
   quitar($(this).data("id"));
   mostrarCarrito();
 });
 
-$("#carrito_div").prop("hidden", false).hide();
-$("#carrito").on("click", function () {
+$(".carrito").prop("hidden", false).hide();
+$(".carrito_boton").on("click", function () {
   const abierto = $(this).attr("aria-expanded") === "true";
   $(this).attr("aria-expanded", !abierto);
-  $("#carrito_div").stop(true, true).slideToggle("slow");
+  $(".carrito").stop(true, true).slideToggle("slow");
 });
 
-$("#salir").on("click", () => {
+$(".sesion_salir").on("click", () => {
   salir();
   mostrarSesion();
 });
 
-$("#foot_scroll_a").on("click", (e) => {
+$(".footer_subir").on("click", (e) => {
   e.preventDefault();
-  const $titulo = $("#titu");
+  const $titulo = $(".header_titulo");
   $("html").animate({ scrollTop: 0 }, () => $titulo.fadeOut("slow").fadeIn("slow"));
 });
 

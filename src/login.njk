@@ -6,13 +6,13 @@ encabezado: Log In
 descripcion: Entrá a tu cuenta de Zapas Kitos.
 ---
 {% from "campo.njk" import campo %}
-<form class="formLogin" id="formLogin">
+<form class="formulario" id="formLogin">
     {{ campo("usuario", "Nombre de usuario", "Ingresar nombre", "username") }}
     {{ campo("contra", "Contraseña", "Ingresar contraseña", "current-password", "password") }}
-    <p class="errorForm" role="alert"></p>
-    <input type="submit" value="Entrar" class="btnLogin">
-    <div class="regisDiv">
+    <p class="formulario_error" role="alert"></p>
+    <button type="submit" class="formulario_boton">Entrar</button>
+    <div class="cuenta_pie">
         <p>¿Todavía no te registraste? Hacelo <a href="/registro.html">acá</a></p>
-        <p class="avisoDemo">Es una demo: la cuenta queda solo en este navegador.</p>
+        <p class="cuenta_aviso">Es una demo: la cuenta queda solo en este navegador.</p>
     </div>
 </form>

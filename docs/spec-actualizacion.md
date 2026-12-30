@@ -17,6 +17,9 @@ El diseño general no cambia en esta etapa.
 ## Etapa 2: código
 CSS con variables y pensado primero para celular; limpieza de estilos y archivos sin uso.
 
+- Un solo criterio de nombres: `bloque_parte`. JavaScript usa las mismas clases que el CSS.
+- El diseño no cambia: cada pantalla se compara con la versión anterior en seis anchos.
+
 ## Etapa 3: diseño
 Identidad propia, portada sin publicidad ajena, filtros por marca y precio, y página por zapatilla con talles.
 
