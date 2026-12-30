@@ -12,6 +12,13 @@ export default [
     foto: {{ ("/img/zapatillas/" + z.id + "-600.webp") | url | dump | safe }},
     ficha: {{ ("/zapatillas/" + z.id + ".html") | url | dump | safe }},
     talles: [{% for t in (categorias | porSlug(z.categoria)).talles %}{% if t not in z.agotados %}{{ t }}, {% endif %}{% endfor %}],
+    {%- if z.colores %}
+    colores: [
+      {%- for c in z.colores %}
+      { id: {{ c.id | dump | safe }}, nombre: {{ c.nombre | dump | safe }}, foto: {{ ("/img/zapatillas/" + c.foto + "-600.webp") | url | dump | safe }} },
+      {%- endfor %}
+    ],
+    {%- endif %}
   },
 {%- endfor %}
 ];

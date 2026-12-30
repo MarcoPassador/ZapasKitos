@@ -56,3 +56,15 @@ Switch entre la 1.0 y la 2.0, y documentación del proceso.
 
 - El switch está en todas las páginas y lleva a la misma en la otra versión. Una zapatilla lleva a su categoría en la 1.0; la compra, a Inicio.
 - La 1.0 se publica en `/v1/` tal como se entregó en 2022, con sus fallas. Único cambio: la contraseña, que el original guarda sin cifrar, dura solo mientras la pestaña está abierta.
+
+## Etapa 7: Kitos One en 3D
+Una zapatilla de marca propia, con tres colores y vista 3D.
+
+- **Vista 3D:** la ficha muestra la foto y el botón "Ver en 3D". El visor y el modelo se descargan recién al tocarlo. Se puede girar, acercar y volver a la foto.
+- **Colores:** cambian la foto y el modelo a la vez. El color elegido llega al carrito y a la compra; cada color y talle es un renglón distinto.
+- **Realidad aumentada:** en celulares compatibles aparece "Ver en tu piso".
+- **Si falla:** sin 3D en el equipo o sin conexión, lo dice y queda la foto. Sin JavaScript no aparece el botón.
+- **Teclado:** el modelo se gira con las flechas.
+- **Portada:** la Kitos One es la zapatilla destacada. El botón principal lleva a su ficha con la vista 3D ya abierta.
+- Cualquier zapatilla puede tener vista 3D si se le suma un modelo en los datos.
+- El modelo base es de Shopify, con licencia CC BY 4.0, y se acredita en la ficha y en el README.

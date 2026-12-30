@@ -1,4 +1,5 @@
 import { agregar, MAXIMO } from "./carrito.js";
+import { iniciarFicha } from "./ficha.js";
 import { iniciarFiltros } from "./filtros.js";
 import { abrirPanel, mostrarPanel } from "./panel.js";
 import { salir, usuarioActual } from "./sesion.js";
@@ -13,6 +14,7 @@ function mostrarSesion() {
 $(".ficha_compra").on("submit", function (e) {
   e.preventDefault();
   const talle = Number($(this).find("[name=talle]:checked").val());
+  const color = $(this).find("[name=color]:checked").val();
   const $aviso = $(this).find(".ficha_aviso").toggleClass("ficha_aviso-error", !talle);
 
   if (!talle) {
@@ -20,7 +22,7 @@ $(".ficha_compra").on("submit", function (e) {
     return;
   }
 
-  if (!agregar($(this).data("id"), talle)) {
+  if (!agregar({ id: $(this).data("id"), talle, color })) {
     $aviso.addClass("ficha_aviso-error").text(`Podés llevar hasta ${MAXIMO} por talle.`);
     return;
   }
@@ -47,3 +49,4 @@ $(window).on("storage", () => {
 mostrarPanel();
 mostrarSesion();
 iniciarFiltros();
+iniciarFicha();

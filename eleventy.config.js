@@ -11,8 +11,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js/*.js");
+  eleventyConfig.addPassthroughCopy("src/modelos");
   eleventyConfig.addPassthroughCopy({
     "node_modules/jquery/dist/jquery.slim.min.js": "js/jquery.min.js",
+    "node_modules/@google/model-viewer/dist/model-viewer.min.js": "js/model-viewer.min.js",
   });
 
   eleventyConfig.addPassthroughCopy("src/version");

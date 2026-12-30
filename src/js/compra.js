@@ -5,12 +5,12 @@ import { nombreCompleto } from "./sesion.js";
 
 const $formulario = $("#formCompra");
 
-const crearRenglon = ({ nombre, marca, precio, foto, talle, cantidad }) =>
+const crearRenglon = ({ nombre, marca, precio, foto, detalle, cantidad }) =>
   $("<li>", { class: "renglon" }).append(
     $("<img>", { src: foto, alt: "" }),
     $("<div>", { class: "renglon_datos" }).append(
       $("<span>", { class: "renglon_nombre", text: `${marca} ${nombre}` }),
-      $("<span>", { text: `Talle ${talle}` }),
+      $("<span>", { text: detalle }),
       $("<span>", { text: `Cantidad: ${cantidad}` })
     ),
     $("<span>", { class: "renglon_importe", text: mostrarPrecio(precio * cantidad) })

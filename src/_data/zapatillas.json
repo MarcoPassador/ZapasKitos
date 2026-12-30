@@ -1,5 +1,20 @@
 [
   {
+    "id": "kitos-one",
+    "nombre": "One",
+    "marca": "Kitos",
+    "precio": 4500,
+    "categoria": "hombre",
+    "color": "Noche",
+    "agotados": [39],
+    "modelo": "kitos-one.glb",
+    "colores": [
+      { "id": "noche", "nombre": "Noche", "muestra": "#14213a", "foto": "kitos-one" },
+      { "id": "tomate", "nombre": "Tomate", "muestra": "#d5371c", "foto": "kitos-one-tomate" },
+      { "id": "nube", "nombre": "Nube", "muestra": "#dfe3ea", "foto": "kitos-one-nube" }
+    ]
+  },
+  {
     "id": "adidas-supernova-m",
     "nombre": "Supernova M",
     "marca": "Adidas",

@@ -17,16 +17,16 @@ const crearBoton = (clase, texto, etiqueta, inactivo = false) =>
     inactivo
   );
 
-function crearRenglon({ id, nombre, marca, precio, foto, ficha, talle, cantidad }) {
-  const producto = `${marca} ${nombre}, talle ${talle}`;
+function crearRenglon({ id, nombre, marca, precio, foto, ficha, talle, color, detalle, cantidad }) {
+  const producto = `${marca} ${nombre}, ${detalle.toLowerCase()}`;
 
   return $("<li>", { class: "renglon" })
-    .data({ id, talle })
+    .data("elegida", { id, talle, color })
     .append(
       $("<img>", { src: foto, alt: "" }),
       $("<div>", { class: "renglon_datos" }).append(
         $("<a>", { href: ficha, class: "renglon_nombre", text: `${marca} ${nombre}` }),
-        $("<span>", { text: `Talle ${talle}` })
+        $("<span>", { text: detalle })
       ),
       $("<span>", { class: "renglon_importe", text: mostrarPrecio(precio * cantidad) }),
       $("<div>", { class: "renglon_acciones" }).append(
@@ -71,16 +71,15 @@ function enfocar(indice, selector) {
 function alTocar(selector, accion) {
   $lista.on("click", selector, function () {
     const $renglon = $(this).closest(".renglon");
-    const { id, talle } = $renglon.data();
     const indice = $renglon.index();
 
-    accion(id, talle);
+    accion($renglon.data("elegida"));
     enfocar(indice, selector);
   });
 }
 
-alTocar(".cantidad_menos", (id, talle) => cambiarCantidad(id, talle, -1));
-alTocar(".cantidad_mas", (id, talle) => cambiarCantidad(id, talle, 1));
+alTocar(".cantidad_menos", (elegida) => cambiarCantidad(elegida, -1));
+alTocar(".cantidad_mas", (elegida) => cambiarCantidad(elegida, 1));
 alTocar(".renglon_quitar", quitar);
 
 $(".carrito_boton").on("click", abrirPanel);

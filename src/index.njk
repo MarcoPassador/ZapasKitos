@@ -3,7 +3,7 @@ layout: tienda.njk
 permalink: /index.html
 titulo: Zapas Kitos
 descripcion: Zapatillas para hombre, mujer, niños y niñas en Zapas Kitos.
-destacada: nike-air-zoom-vomero
+destacada: kitos-one
 ---
 {% from "catalogo.njk" import catalogo %}
 {% set portada = zapatillas | porId(destacada) %}
@@ -11,13 +11,17 @@ destacada: nike-air-zoom-vomero
     <div class="portada_contenido">
         <div class="portada_texto">
             <h1>Lo mejor para tus pies</h1>
-            <p>Zapatillas para hombre, mujer, niños y niñas.</p>
-            <a href="#zapatillas" class="boton boton-claro">Ver zapatillas</a>
+            <p>Llegó la <strong>Kitos One</strong>, nuestra primera zapatilla propia. Girala en 3D y elegí tu color.</p>
+            <div class="portada_botones">
+                <a href="/zapatillas/{{ portada.id }}.html#3d" class="boton boton-claro">Ver la Kitos One en 3D</a>
+                <a href="#zapatillas" class="boton boton-borde">Todas las zapatillas</a>
+            </div>
         </div>
         <a href="/zapatillas/{{ portada.id }}.html" class="portada_zapatilla">
-            <img src="/img/portada.webp" srcset="/img/portada-600.webp 600w, /img/portada.webp 1000w" sizes="(min-width: 1264px) 644px, (min-width: 768px) 50vw, 100vw" fetchpriority="high" alt="" width="1000" height="674">
+            <img src="/img/portada.webp" srcset="/img/portada-600.webp 600w, /img/portada.webp 1000w" sizes="(min-width: 1264px) 644px, (min-width: 768px) 50vw, 100vw" fetchpriority="high" alt="" width="1000" height="692">
             <span class="portada_etiqueta">
                 <span>{{ portada.marca }}</span>
+                <span class="sello">Nueva</span>
                 <strong>{{ portada.nombre }}</strong>
                 <span class="portada_precio">{{ portada.precio | precio }}</span>
             </span>

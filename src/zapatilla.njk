@@ -19,16 +19,37 @@ eleventyComputed:
         <span aria-current="page">{{ zapatilla.nombre }}</span>
     </nav>
     <article class="ficha tapa">
-        <img src="/img/zapatillas/{{ zapatilla.id }}-600.webp" srcset="/img/zapatillas/{{ zapatilla.id }}-600.webp 600w, /img/zapatillas/{{ zapatilla.id }}.webp 1000w" sizes="(min-width: 1264px) 636px, (min-width: 768px) 52vw, 100vw" fetchpriority="high" alt="Zapatilla {{ zapatilla.marca }} {{ zapatilla.nombre }}, {{ zapatilla.color | lower }}" width="1000" height="750" class="ficha_foto">
+        <div class="ficha_vista">
+            <div class="ficha_marco">
+                <img src="/img/zapatillas/{{ zapatilla.id }}-600.webp" srcset="/img/zapatillas/{{ zapatilla.id }}-600.webp 600w, /img/zapatillas/{{ zapatilla.id }}.webp 1000w" sizes="(min-width: 1264px) 636px, (min-width: 768px) 52vw, 100vw" fetchpriority="high" alt="Zapatilla {{ zapatilla.marca }} {{ zapatilla.nombre }}, {{ zapatilla.color | lower }}" width="1000" height="750" class="ficha_foto">
+            </div>
+            {% if zapatilla.modelo %}
+            <div class="ficha_3d" data-modelo="{{ ("/modelos/" + zapatilla.modelo) | url }}" data-nombre="{{ zapatilla.marca }} {{ zapatilla.nombre }}">
+                <button type="button" class="boton boton-linea ficha_3d-boton" hidden>{% icono "cube" %}<span>Ver en 3D</span></button>
+                <p class="ficha_3d-aviso" role="status"></p>
+                <p class="ficha_credito">Modelo 3D adaptado de <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe</a>, de Shopify (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>).</p>
+            </div>
+            {% endif %}
+        </div>
         <div class="ficha_etiqueta">
             <p class="ficha_marca">{{ zapatilla.marca }}</p>
             <h1 class="ficha_nombre">{{ zapatilla.nombre }}</h1>
             <p class="ficha_precio">{{ zapatilla.precio | precio }}</p>
             <dl class="ficha_datos">
+                {% if not zapatilla.colores %}
                 <div><dt>Color</dt><dd>{{ zapatilla.color }}</dd></div>
+                {% endif %}
                 <div><dt>Categoría</dt><dd>{{ categoria.nombre }}</dd></div>
             </dl>
             <form class="ficha_compra" data-id="{{ zapatilla.id }}" novalidate>
+                {% if zapatilla.colores %}
+                <fieldset class="colores">
+                    <legend>Elegí el color</legend>
+                    {% for color in zapatilla.colores %}
+                    <label class="opcion"><input type="radio" name="color" value="{{ color.id }}" data-foto="{{ ("/img/zapatillas/" + color.foto) | url }}" data-texto="{{ color.nombre }}"{% if loop.first %} checked{% endif %}><span><span class="colores_muestra" style="background-color: {{ color.muestra }}"></span>{{ color.nombre }}</span></label>
+                    {% endfor %}
+                </fieldset>
+                {% endif %}
                 <fieldset class="talles">
                     <legend>Elegí tu talle</legend>
                     {% for talle in categoria.talles %}

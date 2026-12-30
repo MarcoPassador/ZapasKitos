@@ -3,7 +3,7 @@
 <a href="/zapatillas/{{ zapatilla.id }}.html" class="caja">
     <img src="/img/zapatillas/{{ zapatilla.id }}-600.webp" srcset="/img/zapatillas/{{ zapatilla.id }}-600.webp 600w, /img/zapatillas/{{ zapatilla.id }}.webp 1000w" sizes="(min-width: 992px) 290px, (min-width: 768px) 33vw, 50vw" alt="" width="1000" height="750" class="caja_foto"{% if diferida %} loading="lazy"{% endif %}>
     <span class="caja_etiqueta">
-        <span class="caja_marca">{{ zapatilla.marca }}</span>
+        <span class="caja_marca">{{ zapatilla.marca }}{% if zapatilla.modelo %} <span class="sello">En 3D</span>{% endif %}</span>
         <strong class="caja_nombre">{{ zapatilla.nombre }}</strong>
         <span class="caja_pie">
             <span class="caja_talles">Talles {{ talles | first }} al {{ talles | last }}</span>
