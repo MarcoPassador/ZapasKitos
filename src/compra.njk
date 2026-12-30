@@ -1,0 +1,53 @@
+---
+layout: tienda.njk
+script: compra.js
+permalink: /compra.html
+titulo: Tu compra
+descripcion: Finalizá tu compra en Zapas Kitos.
+---
+{% from "campo.njk" import campo %}
+<div class="contenedor seccion">
+    <noscript><p>Para comprar necesitás activar JavaScript.</p></noscript>
+    <div class="compra_inicio">
+        <h1 class="titulo">Tu compra</h1>
+        <div class="compra_vacia" hidden>
+            <p>Tu carrito está vacío.</p>
+            <a href="/index.html#zapatillas" class="boton">Ver zapatillas</a>
+        </div>
+        <div class="compra" hidden>
+            <section class="compra_panel tapa">
+                <h2 class="compra_subtitulo">Entrega</h2>
+                <form class="formulario" id="formCompra">
+                    {{ campo("nombre", "Nombre y apellido", "name") }}
+                    <fieldset class="entrega">
+                        <legend>¿Cómo la recibís?</legend>
+                        <label class="opcion"><input type="radio" name="entrega" value="retiro" checked><span>Retiro</span></label>
+                        <label class="opcion"><input type="radio" name="entrega" value="envio"><span>Envío</span></label>
+                    </fieldset>
+                    <div class="campo_direccion" hidden>
+                        {{ campo("direccion", "Dirección", "street-address") }}
+                    </div>
+                    <p class="formulario_error" role="alert"></p>
+                    <button type="submit" class="boton">Confirmar pedido</button>
+                    <p class="compra_aviso">Es una compra de demostración: no se cobra nada, y tus datos no se guardan ni se envían.</p>
+                </form>
+            </section>
+            <section class="compra_panel tapa">
+                <h2 class="compra_subtitulo">Resumen</h2>
+                <ul class="resumen_lista"></ul>
+                <p class="total"><span>Total</span> <span class="resumen_total"></span></p>
+            </section>
+        </div>
+    </div>
+    <section class="pedido tapa" hidden>
+        <h1 class="titulo" tabindex="-1">Pedido confirmado</h1>
+        <p>¡Gracias, <span class="pedido_nombre"></span>! Este es el resumen de tu compra simulada.</p>
+        <dl class="ficha_datos pedido_datos">
+            <div><dt>Pedido</dt><dd class="pedido_numero"></dd></div>
+            <div><dt>Entrega</dt><dd class="pedido_entrega"></dd></div>
+        </dl>
+        <ul class="resumen_lista"></ul>
+        <p class="total"><span>Total</span> <span class="resumen_total"></span></p>
+        <a href="/index.html" class="boton">Volver a la tienda</a>
+    </section>
+</div>

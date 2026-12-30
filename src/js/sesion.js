@@ -48,4 +48,9 @@ export async function ingresar(usuario, contra) {
 
 export const usuarioActual = () => leer(SESION, null);
 
+export function nombreCompleto() {
+  const cuenta = buscar(usuarioActual() ?? "");
+  return cuenta ? `${cuenta.nombre} ${cuenta.apellido}` : "";
+}
+
 export const salir = () => localStorage.removeItem(SESION);

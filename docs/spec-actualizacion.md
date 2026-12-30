@@ -35,6 +35,13 @@ Identidad propia, portada sin publicidad ajena, filtros por marca y precio, y p�
 ## Etapa 4: carrito y compra
 Panel lateral con cantidades y compra simulada, sin pedir datos de pago.
 
+- **Panel:** se abre desde el header y al agregar una zapatilla. Se cierra con la X, con Escape o tocando afuera, y el foco vuelve a donde estaba.
+- **Cantidades:** de 1 a 10 por talle. Para sacar un renglón está "Quitar". El total se actualiza en el momento.
+- **Carrito vacío:** lo dice y ofrece ver las zapatillas.
+- **Compra:** pide nombre y forma de entrega; la dirección, solo si es envío. Si hay una cuenta iniciada, el nombre ya viene cargado.
+- **Confirmación:** muestra número de pedido y resumen, y vacía el carrito.
+- No se piden datos de pago. Lo que se completa no se guarda ni se envía, y la pantalla lo aclara.
+
 ## Etapa 5: peso, SEO y accesibilidad
 Fotos parejas en WebP, uso con teclado y datos para compartir.
 

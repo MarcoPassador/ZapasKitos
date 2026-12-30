@@ -113,6 +113,19 @@ button {
     font: 400 clamp(2.25rem, 6vw, 3.25rem)/1 var(--titulos);
 }
 
+.tapa {
+    position: relative;
+    background-color: var(--papel);
+}
+
+.tapa::before {
+    position: absolute;
+    inset: -16px -6px auto;
+    height: 18px;
+    background-color: var(--tapa);
+    content: "";
+}
+
 .boton {
     display: inline-block;
     padding: 14px 28px;
@@ -272,79 +285,175 @@ button {
 
 /* Carrito */
 
-.carrito {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: min(100%, 400px);
-    padding: 20px;
-    color: var(--tinta);
-    background-color: var(--papel);
-    border-top: 12px solid var(--tapa);
-    box-shadow: 0 12px 32px rgba(20, 33, 58, .3);
+@media (hover: none) {
+    html:has(.carrito[open]) {
+        overflow: hidden;
+    }
 }
 
-.carrito_boton .carrito_cantidad:not(:empty) {
+.carrito_cantidad:not(:empty) {
     min-width: 24px;
     padding-inline: 6px;
     font: 700 .875rem/24px var(--textos);
+    text-align: center;
     background-color: var(--tapa);
     border-radius: 12px;
 }
 
+.carrito {
+    width: min(100%, 440px);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin-left: auto;
+    color: var(--tinta);
+    background-color: var(--papel);
+    border: 0;
+    border-top: 14px solid var(--tapa);
+    transform: translateX(100%);
+    transition: transform .25s ease-out, display .25s allow-discrete, overlay .25s allow-discrete;
+}
+
+.carrito[open] {
+    transform: none;
+}
+
+@starting-style {
+    .carrito[open] {
+        transform: translateX(100%);
+    }
+}
+
+.carrito::backdrop {
+    background-color: rgba(20, 33, 58, .6);
+}
+
+.carrito :focus-visible {
+    outline-offset: -3px;
+}
+
+.carrito_panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.carrito_cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8px 12px 20px;
+    border-bottom: 2px solid var(--tinta);
+}
+
 .carrito_titulo {
-    font: 400 2rem/1 var(--titulos);
+    font: 400 2.25rem/1 var(--titulos);
+}
+
+.carrito_cerrar {
+    width: 48px;
+    height: 48px;
+    font-size: 2rem;
+    line-height: 1;
 }
 
 .carrito_lista {
-    max-height: 50vh;
+    flex: 1;
+    padding-inline: 20px;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-.carrito_item {
+.carrito_vacio {
     display: grid;
-    grid-template-columns: 88px 1fr 44px;
-    gap: 12px;
-    align-items: center;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--linea);
+    flex: 1;
+    gap: 16px;
+    place-content: center;
+    justify-items: center;
 }
 
-.carrito_datos {
+.carrito_pie {
+    padding: 16px 20px 20px;
+    border-top: 2px solid var(--tinta);
+}
+
+.carrito_pie .boton {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font: 400 1.75rem/1 var(--titulos);
+}
+
+.renglon {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: center;
+    padding-block: 16px;
+}
+
+.renglon + .renglon {
+    border-top: 1px solid var(--linea);
+}
+
+.renglon img {
+    grid-row: span 2;
+}
+
+.renglon_datos {
     display: grid;
     line-height: 1.35;
 }
 
-.carrito_nombre {
+.renglon_nombre {
     font-weight: 700;
     text-decoration: none;
 }
 
-.carrito_nombre:hover {
+a.renglon_nombre:hover {
     text-decoration: underline;
 }
 
-.carrito_quitar {
+.renglon_importe {
+    align-self: start;
+    font: 400 1.5rem/1.1 var(--titulos);
+}
+
+.renglon_acciones {
+    display: flex;
+    grid-column: 2 / -1;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.renglon_quitar {
     height: 44px;
-    font-size: 1.75rem;
+    text-decoration: underline;
+}
+
+.cantidad {
+    display: grid;
+    grid-template-columns: 44px 32px 44px;
+    align-items: center;
+    text-align: center;
+    border: 1px solid var(--tinta-suave);
+    border-radius: 4px;
+}
+
+.cantidad button {
+    height: 42px;
+    font-size: 1.375rem;
     line-height: 1;
 }
 
-.carrito :focus-visible {
-    outline-color: var(--tapa);
-    outline-offset: -3px;
-}
-
-.carrito_total {
-    margin-top: 16px;
-    font-size: 1.125rem;
-    font-weight: 700;
-}
-
-@media (min-width: 768px) {
-    .carrito {
-        right: var(--margen);
-    }
+.cantidad button:disabled {
+    color: var(--linea);
+    cursor: not-allowed;
 }
 
 /* Portada */
@@ -705,17 +814,7 @@ button {
 }
 
 .ficha {
-    position: relative;
     display: grid;
-    background-color: var(--papel);
-}
-
-.ficha::before {
-    position: absolute;
-    inset: -16px -6px auto;
-    height: 18px;
-    background-color: var(--tapa);
-    content: "";
 }
 
 .ficha_foto {
@@ -805,6 +904,90 @@ button {
     }
 }
 
+/* Compra */
+
+.compra {
+    display: grid;
+    gap: 48px;
+    margin-top: 40px;
+}
+
+.compra_panel {
+    padding: 36px 20px 24px;
+}
+
+.compra_subtitulo {
+    margin-bottom: 16px;
+    font: 400 1.75rem/1 var(--titulos);
+}
+
+.compra_aviso {
+    color: var(--tinta-suave);
+    font-size: .9375rem;
+}
+
+.compra .renglon {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+}
+
+.compra .renglon:first-child {
+    padding-top: 0;
+}
+
+.compra .total,
+.pedido .total {
+    padding-top: 16px;
+    border-top: 2px solid var(--tinta);
+}
+
+.entrega {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.entrega legend {
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.compra_vacia {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+.pedido {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 36px 20px 24px;
+}
+
+.pedido .titulo:focus {
+    outline: 0;
+}
+
+.pedido_datos {
+    margin-block: 16px 8px;
+}
+
+.pedido .boton {
+    width: 100%;
+    margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+    .compra {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .compra_panel,
+    .pedido {
+        padding-inline: 32px;
+    }
+}
+
 /* Footer */
 
 .footer {
@@ -854,19 +1037,9 @@ button {
 }
 
 .cuenta_panel {
-    position: relative;
     width: 100%;
     max-width: 440px;
     padding: 36px 24px 28px;
-    background-color: var(--papel);
-}
-
-.cuenta_panel::before {
-    position: absolute;
-    inset: -16px -6px auto;
-    height: 18px;
-    background-color: var(--tapa);
-    content: "";
 }
 
 .cuenta_pie {

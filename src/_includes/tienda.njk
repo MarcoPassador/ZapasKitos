@@ -20,15 +20,27 @@ script: tienda.js
                 <span class="sesion_saludo"></span>
                 <button type="button" class="sesion_salir">Salir</button>
             </div>
-            <button type="button" class="header_boton carrito_boton" aria-label="Carrito" aria-expanded="false" aria-controls="carrito"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="carrito_cantidad"></span></button>
-        </div>
-        <div id="carrito" class="carrito" hidden>
-            <h2 class="carrito_titulo">Tu carrito</h2>
-            <div class="carrito_lista"></div>
-            <p class="carrito_total"></p>
+            <button type="button" class="header_boton carrito_boton" aria-haspopup="dialog"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="oculto">Carrito</span> <span class="carrito_cantidad"></span></button>
         </div>
     </div>
 </header>
+<dialog class="carrito" aria-labelledby="carrito-titulo">
+    <div class="carrito_panel">
+        <div class="carrito_cabecera">
+            <h2 id="carrito-titulo" class="carrito_titulo">Tu carrito</h2>
+            <button type="button" class="carrito_cerrar" aria-label="Cerrar carrito">×</button>
+        </div>
+        <ul class="carrito_lista"></ul>
+        <div class="carrito_vacio">
+            <p>Todavía no agregaste zapatillas.</p>
+            <a href="/index.html#zapatillas" class="boton">Ver zapatillas</a>
+        </div>
+        <div class="carrito_pie">
+            <p class="total"><span>Total</span> <span class="carrito_total" role="status"></span></p>
+            <a href="/compra.html" class="boton">Iniciar compra</a>
+        </div>
+    </div>
+</dialog>
 <main>
     {{ content | safe }}
 </main>
